@@ -18,6 +18,21 @@ The gallery above uses the creator’s actual 8,690-note graph, captured from th
 
 If this vault already has Galaxy View settings, Star View imports them on its first load and keeps its own configuration. The included release targets Obsidian’s browser runtime and was verified on Obsidian desktop for macOS.
 
+## Install with an agent
+
+Copy the prompt below into your agent. You can also [open the prompt on its own](docs/Agent_Setup.md).
+
+```text
+Install Star View in my Obsidian vault. If the vault is ambiguous, ask me which one.
+
+Use the official Star View 1.0.0 release:
+https://github.com/Kian-hdr/star-view/releases/tag/1.0.0
+
+Check that Obsidian is 1.13.0 or later. Download Star_View_1.0.0.zip and verify it against the SHA256SUMS.txt on that release. Install main.js, manifest.json, and styles.css into the selected vault's plugin configuration directory under plugins/star-view (normally .obsidian/plugins/star-view). Verify the manifest ID is star-view and preserve any existing data.json.
+
+Enable Star View in Obsidian, run “Star View: Open graph,” and confirm the view opens. If enabling community plugins needs my approval, tell me what to click. Report the installed version, vault, and verification result.
+```
+
 ## Explore the graph
 
 - **Move around.** Drag to orbit, right-drag or Shift-drag to pan, and scroll to zoom. With the graph focused, use **WASD** and **Q/E** to fly, **F** to approach the selected note, and **R** to return to the overview.
