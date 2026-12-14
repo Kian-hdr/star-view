@@ -1,0 +1,10 @@
+{
+	"id": "star-view",
+	"name": "Star View",
+	"version": "1.0.0",
+	"minAppVersion": "1.13.0",
+	"description": "Explore your notes and links in a 3D galaxy with folder colors, adjustable titles, and automatic orbit.",
+	"author": "Kian Konrad",
+	"isDesktopOnly": false,
+	"authorUrl": "https://github.com/Kian-hdr"
+}

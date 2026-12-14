@@ -1,0 +1,44 @@
+{
+	"name": "star-view",
+	"version": "1.0.0",
+	"description": "Explore your notes and links in a 3D galaxy with folder colors, adjustable titles, and automatic orbit.",
+	"main": "main.js",
+	"type": "module",
+	"scripts": {
+		"dev": "node esbuild.config.mjs",
+		"build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+		"test": "vitest run",
+		"version": "node version-bump.mjs && git add manifest.json versions.json",
+		"lint": "eslint .",
+		"example:build": "esbuild examples/synthetic.ts --bundle --format=esm --outfile=dist/example/synthetic.js && cp examples/index.html dist/example/index.html",
+		"package:plugin": "npm run build && mkdir -p dist/plugin && cp dist/manifest.json dist/main.js dist/styles.css dist/plugin/"
+	},
+	"keywords": [],
+	"license": "MIT",
+	"dependencies": {
+		"d3-force-3d": "3.0.6",
+		"three": "0.184.0"
+	},
+	"devDependencies": {
+		"@eslint/js": "^9.39.4",
+		"@types/node": "^22.15.17",
+		"@types/three": "^0.184.0",
+		"esbuild": "0.25.5",
+		"eslint": "^9.39.4",
+		"eslint-plugin-obsidianmd": "^0.4.1",
+		"globals": "^17.6.0",
+		"jiti": "^2.6.1",
+		"obsidian": "latest",
+		"typescript": "^5.8.3",
+		"typescript-eslint": "^8.59.1",
+		"vitest": "^3.0.0"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/Kian-hdr/star-view.git"
+	},
+	"homepage": "https://github.com/Kian-hdr/star-view#readme",
+	"bugs": {
+		"url": "https://github.com/Kian-hdr/star-view/issues"
+	}
+}
