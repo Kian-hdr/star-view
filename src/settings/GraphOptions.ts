@@ -35,8 +35,10 @@ export function renderGraphSettings(root: HTMLElement, app: App, settings: StarV
 
 export function renderGraphSettingsSection(root: HTMLElement, app: App, settings: StarViewSettings, actions: GraphSettingsActions, key: SettingsSection): void {
 	const { name, icon } = SETTINGS_SECTIONS[key];
-	const group = root.createEl('section', { cls: 'star-settings-section', attr: { 'aria-label': name } });
+	const group = root.createEl('section', { cls: 'star-settings-section' });
 	const header = group.createEl('h3', { cls: 'star-settings-heading' });
+	header.id = `star-heading-${key}-${crypto.randomUUID()}`;
+	group.setAttribute('aria-labelledby', header.id);
 	const glyph = header.createSpan({ cls: 'star-settings-heading-icon', attr: { 'aria-hidden': 'true' } });
 	setIcon(glyph, icon);
 	header.createSpan({ text: name });

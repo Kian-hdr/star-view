@@ -251,7 +251,7 @@
 	pointer-events: none;
 }
 .star-control-card {
-	--star-toolbar-padding: 5px;
+	--star-card-inset: 8px;
 	--star-card-border: 1px;
 	display: flex;
 	flex-direction: column;
@@ -259,7 +259,7 @@
 	overflow: hidden;
 	pointer-events: auto;
 	border: var(--star-card-border) solid var(--background-modifier-border);
-	border-radius: calc(var(--radius-m) + var(--star-toolbar-padding) + var(--star-card-border));
+	border-radius: calc(var(--radius-m) + var(--star-card-inset) + var(--star-card-border));
 	background: var(--background-secondary);
 	color: var(--text-normal);
 	font-family: var(--font-interface);
@@ -270,10 +270,10 @@
 	align-items: center;
 	flex: none;
 	gap: 2px;
-	padding: var(--star-toolbar-padding);
-	padding-inline-start: 11px;
+	padding: var(--star-card-inset);
 }
 .star-toolbar-count {
+	margin-inline-start: 5px;
 	min-width: 0;
 	padding-inline-end: 12px;
 	overflow: hidden;
@@ -310,7 +310,7 @@
 	overflow: auto;
 	overscroll-behavior: contain;
 	scrollbar-width: thin;
-	padding: 2px 10px 11px;
+	padding: 2px var(--star-card-inset) var(--star-card-inset);
 	font-size: var(--font-ui-small);
 }
 .star-settings-drawer[hidden] { display: none; }
