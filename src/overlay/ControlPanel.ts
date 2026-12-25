@@ -45,22 +45,43 @@ export class ControlPanel {
 		});
 		drawer.id = `star-view-settings-${Math.random().toString(36).slice(2)}`;
 		drawer.hidden = true;
+		let motion: Animation | undefined;
+		let fade: Animation | undefined;
 		const setExpanded = (expanded: boolean) => {
+			const previousHeight = toggle.hasAttribute('aria-expanded') ? card.getBoundingClientRect().height : 0;
+			const opacity = drawer.hidden ? 0 : Number(getComputedStyle(drawer).opacity);
+			motion?.cancel();
+			fade?.cancel();
 			if (!expanded) drawer.querySelector<HTMLElement>(':popover-open')?.hidePopover();
-			drawer.hidden = !expanded;
+			drawer.hidden = false;
+			drawer.inert = !expanded;
 			toggle.setAttribute('aria-expanded', String(expanded));
 			toggle.title = expanded ? 'Collapse Star View settings' : 'Expand Star View settings';
-			setIcon(toggle, expanded ? 'minus' : 'plus');
+			toggle.setAttribute('aria-label', toggle.title);
+			setIcon(toggle, expanded ? 'chevron-up' : 'chevron-down');
+			const targetHeight = expanded
+				? card.getBoundingClientRect().height
+				: toolbar.offsetHeight + card.offsetHeight - card.clientHeight;
+			if (!previousHeight || previousHeight === targetHeight || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+				drawer.hidden = !expanded;
+				return;
+			}
+			const timing = { duration: expanded ? 160 : 130, easing: 'cubic-bezier(0.2, 0, 0.2, 1)' };
+			motion = card.animate([{ height: previousHeight + 'px' }, { height: targetHeight + 'px' }], timing);
+			fade = drawer.animate([{ opacity }, { opacity: expanded ? 1 : 0 }], timing);
+			motion.onfinish = () => {
+				if (toggle.getAttribute('aria-expanded') === 'false') drawer.hidden = true;
+			};
 		};
-		const toggle = button('plus', 'Star View settings', () => {
-			const expanded = drawer.hidden;
+		const toggle = button('chevron-down', 'Star View settings', () => {
+			const expanded = toggle.getAttribute('aria-expanded') !== 'true';
 			if (expanded) actions.settings(drawer);
 			setExpanded(expanded);
 		});
 		toggle.setAttribute('aria-controls', drawer.id);
 		setExpanded(false);
 		this.root.addEventListener('keydown', (event) => {
-			if (event.key !== 'Escape' || drawer.hidden) return;
+			if (event.key !== 'Escape' || drawer.inert) return;
 			event.preventDefault();
 			event.stopPropagation();
 			const picker = drawer.querySelector<HTMLElement>(':popover-open');

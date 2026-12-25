@@ -61,6 +61,7 @@ export class AggregateRenderer {
 	private selLinks: ({ source: number; target: number } | undefined)[] = [];
 	private selTier1: number[] = [];
 	private selTier2: number[] = [];
+	private selTier3: number[] = [];
 	private reveal: { elapsed: number; duration: number } | null = null;
 	private revealLinkOpacity = 1;
 
@@ -315,14 +316,15 @@ export class AggregateRenderer {
 		if (this.linkMaterial) this.linkMaterial.opacity = this.effectiveLinkOpacity();
 	}
 
-	setSelectedLinks(tier1: number[], tier2: number[]): void {
+	setSelectedLinks(tier1: number[], tier2: number[], tier3: number[]): void {
 		this.selTier1 = tier1;
 		this.selTier2 = tier2;
+		this.selTier3 = tier3;
 		this.buildSelLayer();
 	}
 
 	private buildSelLayer(): void {
-		this.selLinkIdx = [...this.selTier1, ...this.selTier2];
+		this.selLinkIdx = [...this.selTier1, ...this.selTier2, ...this.selTier3];
 		this.selLinks = this.selLinkIdx.map((i) => this.data.links[i]);
 		if (this.selSegments) {
 			this.scene.remove(this.selSegments);
@@ -349,7 +351,7 @@ export class AggregateRenderer {
 			const light = this.tokens.lightMode ? (isT2 ? 0.34 : 0.42) : isT2 ? 0.46 : 0.62;
 			const sat = isT2 ? hsl.s * 0.9 : Math.min(hsl.s * 1.2, 1);
 			c.setHSL(hsl.h, sat, light);
-			const dim = isT2 ? 0.55 : 1;
+			const dim = k >= t1 + this.selTier2.length ? 0.32 : isT2 ? 0.55 : 1;
 			for (let v = 0; v < vertsPerLink; v++) {
 				col[(k * vertsPerLink + v) * 3] = c.r * dim;
 				col[(k * vertsPerLink + v) * 3 + 1] = c.g * dim;

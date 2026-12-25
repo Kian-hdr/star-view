@@ -2,6 +2,7 @@ export const EN = {
 	'card.links': 'Related',
 	'card.d1': '1st',
 	'card.d2': '2nd',
+	'card.d3': '3rd',
 	'hud.notes': '{n} notes',
 	'card.open': 'Open note',
 	'card.focus': 'Focus',

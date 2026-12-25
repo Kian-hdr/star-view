@@ -47,7 +47,7 @@
 	top: 0;
 	left: 0;
 	z-index: 6;
-	width: min(280px, calc(100% - 16px));
+	width: min(256px, calc(100% - 16px));
 	max-height: calc(100% - 16px);
 	overflow: auto;
 	overscroll-behavior: contain;
@@ -55,7 +55,7 @@
 	transform: translate3d(-1000px, -1000px, 0);
 	pointer-events: auto;
 	border-radius: 10px;
-	padding: 12px 14px;
+	padding: 9px 11px;
 	font-size: 12px;
 	background: var(--background-secondary);
 
@@ -159,7 +159,7 @@
 .star-gx-card-actions {
 	display: flex;
 	gap: 6px;
-	margin-top: 10px;
+	margin-top: 6px;
 }
 
 .star-gx-card-actions button {
@@ -215,7 +215,7 @@
 	display: flex;
 	align-items: center;
 	gap: 7px;
-	margin-top: 10px;
+	margin-top: 6px;
 	font-size: var(--font-ui-smaller);
 	color: var(--text-muted);
 }
@@ -251,25 +251,33 @@
 	pointer-events: none;
 }
 .star-control-card {
+	--star-toolbar-padding: 5px;
+	--star-card-border: 1px;
 	display: flex;
 	flex-direction: column;
 	max-height: 100%;
 	overflow: hidden;
 	pointer-events: auto;
-	border: 1px solid var(--background-modifier-border);
-	border-radius: var(--radius-l);
+	border: var(--star-card-border) solid var(--background-modifier-border);
+	border-radius: calc(var(--radius-m) + var(--star-toolbar-padding) + var(--star-card-border));
 	background: var(--background-secondary);
 	color: var(--text-normal);
 	font-family: var(--font-interface);
 }
+
 .star-toolbar {
 	display: flex;
 	align-items: center;
 	flex: none;
-	gap: 5px;
-	padding: 8px 11px 8px 15px;
+	gap: 2px;
+	padding: var(--star-toolbar-padding);
+	padding-inline-start: 11px;
 }
 .star-toolbar-count {
+	min-width: 0;
+	padding-inline-end: 12px;
+	overflow: hidden;
+	text-overflow: ellipsis;
 	margin-inline-end: auto;
 	color: var(--text-muted);
 	font-size: var(--font-ui-smaller);
@@ -279,10 +287,11 @@
 .star-toolbar-button {
 	display: grid;
 	place-items: center;
-	inline-size: 34px;
-	block-size: 34px;
-	flex: 0 0 34px;
+	inline-size: 28px;
+	block-size: 28px;
+	flex: 0 0 28px;
 	padding: 0;
+	border-radius: var(--radius-m);
 }
 .star-toolbar-button svg { width: 16px; height: 16px; }
 .star-toolbar-button[data-title-mode="viewport"],
@@ -484,7 +493,10 @@
 }
 .star-folder-feedback button { flex-shrink: 0; }
 .star-settings-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-.star-settings-actions button { background: var(--background-modifier-hover); }
+.star-settings-actions button {
+	flex: 1 0 auto;
+	background: var(--background-modifier-hover);
+}
 .star-settings-actions button:hover { background: var(--background-modifier-active-hover); }
 .star-preset-input { margin-top: 9px; }
 .star-settings textarea { width: 100%; }

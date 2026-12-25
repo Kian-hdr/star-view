@@ -71,6 +71,15 @@ describe('neighborhood (depth-limited BFS)', () => {
 		expect(linkTier2.length).toBeGreaterThan(0);
 	});
 
+	it('Stops at three links and keeps both routes to a shared neighbor', () => {
+		const graph = chain();
+		graph.nodes.push({ ...graph.nodes[0]!, id: '5' });
+		graph.links.push({ source: 3, target: 5 }, { source: 4, target: 3 });
+		const { depthOf, linkTier3 } = neighborhood(buildAdjacency(graph), 0, 3);
+		expect([...depthOf]).toEqual([[0, 0], [1, 1], [2, 2], [4, 2], [3, 3]]);
+		expect(linkTier3).toEqual([2, 5]);
+	});
+
 	it('Finds indirect neighbors starting at a leaf', () => {
 		const { depthOf } = neighborhood(buildAdjacency(chain()), 0, 2);
 		expect(depthOf.get(0)).toBe(0);

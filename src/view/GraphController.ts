@@ -28,7 +28,7 @@ import type { QualityTier } from '../quality/tiers';
 import { TIERS } from '../quality/tiers';
 
 const WARM_CACHE_MIN_COVERAGE = 0.8;
-const SELECT_DIM = { self: 1, d1: 1, d2: 0.45, rest: 0.12 };
+const SELECT_DIM = { self: 1, d1: 1, d2: 0.45, d3: 0.27, rest: 0.12 };
 
 export class GraphController {
 	readonly store: GraphStore;
@@ -395,14 +395,14 @@ export class GraphController {
 		const director = this.director;
 		if (!renderer || !director) return;
 		this.selected = index;
-		const { depthOf, linkTier1, linkTier2 } = neighborhood(this.store.adjacency, index, this.settings.selectionDepth);
+		const { depthOf, linkTier1, linkTier2, linkTier3 } = neighborhood(this.store.adjacency, index, this.settings.selectionDepth);
 		const ring1: number[] = [];
 		for (const [i, dd] of depthOf) if (dd === 1) ring1.push(i);
 		renderer.setFocus((i) => {
 			const dd = depthOf.get(i);
-			return dd === undefined ? SELECT_DIM.rest : dd === 0 ? SELECT_DIM.self : dd === 1 ? SELECT_DIM.d1 : SELECT_DIM.d2;
+			return dd === undefined ? SELECT_DIM.rest : dd === 0 ? SELECT_DIM.self : dd === 1 ? SELECT_DIM.d1 : dd === 2 ? SELECT_DIM.d2 : SELECT_DIM.d3;
 		});
-		renderer.setSelectedLinks(linkTier1, linkTier2);
+		renderer.setSelectedLinks(linkTier1, linkTier2, linkTier3);
 		this.overlay?.setSelection(index, depthOf);
 		if (fly) {
 			const pos = renderer.nodePosition(index, new Vector3());
@@ -419,7 +419,7 @@ export class GraphController {
 	}
 
 	cycleSelectionDepth(): void {
-		this.settings.selectionDepth = this.settings.selectionDepth === 1 ? 2 : 1;
+		this.settings.selectionDepth = this.settings.selectionDepth === 1 ? 2 : this.settings.selectionDepth === 2 ? 3 : 1;
 		this.saveSoon();
 		if (this.selected >= 0) this.selectNode(this.selected, false);
 	}
@@ -427,7 +427,7 @@ export class GraphController {
 	clearSelection(): void {
 		this.selected = -1;
 		this.renderer?.setFocus(null);
-		this.renderer?.setSelectedLinks([], []);
+		this.renderer?.setSelectedLinks([], [], []);
 		this.overlay?.setSelection(-1, new Map());
 	}
 

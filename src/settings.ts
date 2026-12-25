@@ -47,7 +47,7 @@ export interface StarViewSettings {
 	titleMode: TitleMode;
 	titleBackgroundOpacity: number;
 	hoverTitleStyle: HoverTitleStyle;
-	selectionDepth: 1 | 2;
+	selectionDepth: 1 | 2 | 3;
 	colorGroups: ColorGroup[];
 	positionCache: Record<string, [number, number, number]>;
 }
@@ -118,7 +118,7 @@ export function mergeSettings(saved: unknown): StarViewSettings {
 			? 'viewport' : 'connections',
 		titleBackgroundOpacity: capped(s.titleBackgroundOpacity, d.titleBackgroundOpacity, 0, 1),
 		hoverTitleStyle: s.hoverTitleStyle === 'accent' || s.hoverTitleStyle === 'emphasis' ? s.hoverTitleStyle : 'match',
-		selectionDepth: s.selectionDepth === 2 ? 2 : 1,
+		selectionDepth: s.selectionDepth === 2 || s.selectionDepth === 3 ? s.selectionDepth : 1,
 		colorGroups: Array.isArray(s.colorGroups)
 			? s.colorGroups.filter((g) => typeof g?.query === 'string' && typeof g?.color === 'string')
 			: [],

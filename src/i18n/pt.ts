@@ -4,6 +4,7 @@ export const PT: Dict = {
 	'card.links': 'Relacionadas',
 	'card.d1': '1.º',
 	'card.d2': '2.º',
+	'card.d3': '3.º',
 	'hud.notes': '{n} notas',
 	'card.open': 'Abrir nota',
 	'card.focus': 'Focar',

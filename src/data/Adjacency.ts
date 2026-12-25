@@ -46,12 +46,14 @@ export interface Neighborhood {
 	linkTier1: number[];
 
 	linkTier2: number[];
+	linkTier3: number[];
 }
 
-export function neighborhood(adj: Adjacency, seed: number, maxDepth: 1 | 2): Neighborhood {
+export function neighborhood(adj: Adjacency, seed: number, maxDepth: 1 | 2 | 3): Neighborhood {
 	const depthOf = new Map<number, number>([[seed, 0]]);
 	const linkTier1: number[] = [];
 	const linkTier2: number[] = [];
+	const linkTier3: number[] = [];
 	let frontier: number[] = [seed];
 	for (let d = 1; d <= maxDepth; d++) {
 		const next: number[] = [];
@@ -63,7 +65,10 @@ export function neighborhood(adj: Adjacency, seed: number, maxDepth: 1 | 2): Nei
 				const li = adj.linkOf[e] ?? 0;
 				const dv = depthOf.get(v);
 				if (d === 1) linkTier1.push(li);
-				else if (dv === undefined || dv === 2) linkTier2.push(li);
+				else if (dv === undefined || dv === d) {
+					if (d === 2) linkTier2.push(li);
+					else linkTier3.push(li);
+				}
 				if (dv === undefined) {
 					depthOf.set(v, d);
 					if (d < maxDepth) next.push(v);
@@ -72,5 +77,5 @@ export function neighborhood(adj: Adjacency, seed: number, maxDepth: 1 | 2): Nei
 		}
 		frontier = next;
 	}
-	return { depthOf, linkTier1, linkTier2 };
+	return { depthOf, linkTier1, linkTier2, linkTier3 };
 }

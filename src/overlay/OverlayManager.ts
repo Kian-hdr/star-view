@@ -13,8 +13,8 @@ export interface OverlayCallbacks {
 	openNote: (id: string) => void;
 	focusNode: (index: number) => void;
 
-	getSelectionDepth: () => 1 | 2;
-	onSelectionDepth: (depth: 1 | 2) => void;
+	getSelectionDepth: () => 1 | 2 | 3;
+	onSelectionDepth: (depth: 1 | 2 | 3) => void;
 }
 
 export class OverlayManager {
@@ -190,7 +190,7 @@ export class OverlayManager {
 		depthRow.createSpan({ cls: 'gx-card-depth-label', text: t('card.links') });
 		const mini = depthRow.createDiv({ cls: 'star-gx-card-depth-mini' });
 		const cur = this.cb.getSelectionDepth();
-		const mkDepth = (depth: 1 | 2, label: string) => {
+		const mkDepth = (depth: 1 | 2 | 3, label: string) => {
 			const b = mini.createEl('button', { text: label });
 			b.toggleClass('is-on', cur === depth);
 			b.setAttribute('aria-pressed', String(cur === depth));
@@ -198,6 +198,7 @@ export class OverlayManager {
 		};
 		mkDepth(1, t('card.d1'));
 		mkDepth(2, t('card.d2'));
+		mkDepth(3, t('card.d3'));
 	}
 
 	private bindCardDrag(handle: HTMLElement): void {
