@@ -108,7 +108,7 @@ function renderTitles(titles: HTMLElement, settings: StarViewSettings, actions: 
 		});
 		return button;
 	});
-	new Setting(titles).setName('Background opacity (%)').addSlider((slider) => slider
+	new Setting(titles).setName('Background opacity').setClass('star-opacity-setting').addSlider((slider) => slider
 		.setLimits(0, 100, 1).setValue(Math.round(settings.titleBackgroundOpacity * 100))
 		.onChange((value) => {
 			settings.titleBackgroundOpacity = value / 100;

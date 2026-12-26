@@ -310,7 +310,7 @@
 	overflow: auto;
 	overscroll-behavior: contain;
 	scrollbar-width: thin;
-	padding: 2px var(--star-card-inset) var(--star-card-inset);
+	padding: var(--star-card-border) var(--star-card-inset) var(--star-card-inset);
 	font-size: var(--font-ui-small);
 }
 .star-settings-drawer[hidden] { display: none; }
@@ -365,6 +365,13 @@
 .star-settings .setting-item:last-child { padding-bottom: 0; }
 .star-settings .setting-item-name { font-size: var(--font-ui-small); }
 .star-settings .setting-item-control { gap: 8px; }
+.star-settings-drawer .setting-item-control input.slider { width: 100px; }
+.star-settings-drawer .setting-item.star-opacity-setting {
+	margin-block: 0;
+	padding-block: 12px;
+}
+.star-settings-drawer .star-opacity-setting + .star-title-styles { margin-top: 0; }
+.star-opacity-setting .slider-value::after { content: "%"; }
 .star-settings-page .setting-item {
 	padding: 8px 9px;
 	border: 0;

@@ -1,8 +1,8 @@
 <p align="center"><strong>Star View</strong></p>
 <p align="center">Explore your Obsidian notes as a 3D galaxy.</p>
 <p align="center"><img src="docs/assets/Icon.svg" width="88" height="88" alt="Star View sparkles icon"></p>
-<p align="center"><a href="https://github.com/Kian-hdr/star-view/releases/download/1.1.1/Star_View_1.1.1.zip"><img src="docs/assets/Download_Plugin.svg" width="240" height="48" alt="Download Obsidian plugin"></a></p>
-<p align="center">Version 1.1.1 · Obsidian 1.13.0 or later · <a href="https://github.com/Kian-hdr/star-view/releases/tag/1.1.1">Release notes and individual files</a></p>
+<p align="center"><a href="https://github.com/Kian-hdr/star-view/releases/download/1.1.2/Star_View_1.1.2.zip"><img src="docs/assets/Download_Plugin.svg" width="240" height="48" alt="Download Obsidian plugin"></a></p>
+<p align="center">Version 1.1.2 · Obsidian 1.13.0 or later · <a href="https://github.com/Kian-hdr/star-view/releases/tag/1.1.2">Release notes and individual files</a></p>
 
 Star View turns Markdown notes into stars and resolved note links into lines. Explore the graph, focus on a note and its neighbors, and give folders distinct colors. The opening animation uses the note stars themselves. Rendering and settings stay in Obsidian and work offline.
 
@@ -12,7 +12,7 @@ The gallery above uses the creator’s actual 8,690-note graph, captured from th
 
 ## Install and open
 
-1. Download and extract `Star_View_1.1.1.zip` into your vault’s `.obsidian/plugins/` directory. The resulting directory should be `.obsidian/plugins/star-view/`, with `main.js`, `manifest.json`, and `styles.css` inside.
+1. Download and extract `Star_View_1.1.2.zip` into your vault’s `.obsidian/plugins/` directory. The resulting directory should be `.obsidian/plugins/star-view/`, with `main.js`, `manifest.json`, and `styles.css` inside.
 2. In Obsidian, open **Settings → Community plugins**, enable community plugins for this vault if needed, and enable **Star View**.
 3. Open **Star View: Open graph** from the command palette or click the sparkles icon in Obsidian’s ribbon. To assign your own shortcut, search for that command in **Settings → Hotkeys**.
 
@@ -25,10 +25,10 @@ Copy the prompt below into your agent. You can also [open the prompt on its own]
 ```text
 Install Star View in my Obsidian vault. If the vault is ambiguous, ask me which one.
 
-Use the official Star View 1.1.1 release:
-https://github.com/Kian-hdr/star-view/releases/tag/1.1.1
+Use the official Star View 1.1.2 release:
+https://github.com/Kian-hdr/star-view/releases/tag/1.1.2
 
-Check that Obsidian is 1.13.0 or later. Download Star_View_1.1.1.zip and verify it against the SHA256SUMS.txt on that release. Install main.js, manifest.json, and styles.css into the selected vault's plugin configuration directory under plugins/star-view (normally .obsidian/plugins/star-view). Verify the manifest ID is star-view and preserve any existing data.json.
+Check that Obsidian is 1.13.0 or later. Download Star_View_1.1.2.zip and verify it against the SHA256SUMS.txt on that release. Install main.js, manifest.json, and styles.css into the selected vault's plugin configuration directory under plugins/star-view (normally .obsidian/plugins/star-view). Verify the manifest ID is star-view and preserve any existing data.json.
 
 Enable Star View in Obsidian, run “Star View: Open graph,” and confirm the view opens. If enabling community plugins needs my approval, tell me what to click. Report the installed version, vault, and verification result.
 ```
